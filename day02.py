@@ -15,6 +15,7 @@ password_chars = (
     digits +
     special_chars
 )
+print("Hello! Welcome to my project of Day 2!")
 
 while not password_valid:
     password_length = input("Enter password length: ")
