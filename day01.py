@@ -17,7 +17,7 @@ while not answer_correct:
         print("Your answer was wrong.")
         guesses += 1
         if answer < number:
-            print("The number is bigger")
+            print("The number is bigger.")
         else:
-            print("The number is smaller")
+            print("The number is smaller.")
         answer = int(input("Try again: "))

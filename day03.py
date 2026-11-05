@@ -6,7 +6,7 @@ choices = ["rock", "paper", "scissors"]
 print("Hello! Welcome to my project of Day 3!")
 print()
 print("Let's play rock, paper and scissors!")
-print("You can end the game by typing 'end'")
+print("You can end the game by typing 'end'.")
 print()
 
 while True:
