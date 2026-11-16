@@ -5,6 +5,7 @@ import time
 
 # Global variables
 load_dotenv()
+
 client = OpenAI()
 yes_no_prompt="Classify the user's answer as a 'yes', 'no' or 'unclear'. Reply only with one of those answers."
 inventory = []
@@ -80,4 +81,21 @@ if answer == "yes":
             time.sleep(2)
 
             print("*Door creaks*\n")
-            time.sleep(5)
+            time.sleep(3)
+
+            print("You enter the hallway...\n")
+            time.sleep(3)
+
+            print("You hear a noise from the kitchen.\n")
+            time.sleep(2)
+
+            answer = ask_yes_no("Do you head to the kitchen? ")
+            time.sleep(3)
+
+            if answer == "yes":
+                print("You walk to the kitchen and see a shadowy creature...\n")
+                time.sleep(2)
+
+                print("...but it somehow disappears into thin air\n")
+                time.sleep(2)
+
