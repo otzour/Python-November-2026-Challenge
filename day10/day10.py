@@ -1,6 +1,8 @@
+from dotenv import load_dotenv
 from openai import OpenAI
 import random
 
+load_dotenv()
 client = OpenAI()
 
 print("Hello! Welcome to my project of Day 10!")

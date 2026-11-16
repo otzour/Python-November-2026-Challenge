@@ -1,8 +1,10 @@
 # Imports
+from dotenv import load_dotenv
 from openai import OpenAI
 import time 
 
 # Global variables
+load_dotenv()
 client = OpenAI()
 yes_no_prompt="Classify the user's answer as a 'yes', 'no' or 'unclear'. Reply only with one of those answers."
 inventory = []
