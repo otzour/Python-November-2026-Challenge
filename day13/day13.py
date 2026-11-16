@@ -36,7 +36,7 @@ def display_text(text, sleep):
 print("Hello! Welcome to my project of Day 13: The Haunted House!\n")
 
 # The game begins here
-display_text("It is a rainy night on the 13th of November in 2026...", 4)
+display_text("It is a rainy night on the 13th of November in 2026...", 2)
 display_text("You are walking the street and see a haunted house.\n", 3)
 
 answer = ask_yes_no("Do you go there? ")
@@ -62,14 +62,14 @@ if answer == "yes":
             i = i / 2
 
         display_text("*Flashlight turns on*\n", 3)
-        display_text("You shine the flashlight around and a key starts shining next to the doormat.\n", 2)
+        display_text("You shine the flashlight around and a key starts shining next to the doormat.\n", 3.5)
         display_text("You figure the key is the key to the house.", 4)
 
         answer = ask_yes_no("Do you pick up the key and open the door? ")
 
         if answer == "yes":
             display_text("You pick up the key and open the door...\n", 2)
-            display_text("*Door creaks*\n", 3)
+            display_text("*Door creaks*\n", 1)
             display_text("You enter the hallway...\n", 3)
             display_text("You hear a noise from the kitchen.\n", 2)
 
@@ -85,5 +85,5 @@ if answer == "yes":
                 answer = ask_yes_no("Do you enter the basement? ")
 
                 if answer == "yes":
-                    display_text("You enter the basent...", 3)
+                    display_text("You enter the basement...", 3)
 
