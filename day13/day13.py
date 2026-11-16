@@ -29,73 +29,61 @@ def ask_yes_no(question):
 
         print("I did not understand that. Please try again.")
 
+def display_text(text, sleep):
+    print(text)
+    time.sleep(sleep)
+
 print("Hello! Welcome to my project of Day 13: The Haunted House!\n")
 
 # The game begins here
-print("It is a rainy night on the 13th of November in 2026...")
-time.sleep(4)
-
-print("You are walking the street and see a haunted house.\n")
-time.sleep(3)
+display_text("It is a rainy night on the 13th of November in 2026...", 4)
+display_text("You are walking the street and see a haunted house.\n", 3)
 
 answer = ask_yes_no("Do you go there? ")
 
 if answer == "yes":
-    print("You walk towards the house...\n")
-    time.sleep(4)
+    display_text("You walk towards the house...\n", 4)
 
-    for i in range(4):
-        print("*stomp*\n")
-        time.sleep(1)
+    for _ in range(4):
+        display_text("*stomp*\n", 1)
 
-    print("You reach the house.\n")
-    time.sleep(2)
+    display_text("You reach the house.\n", 2)
 
     answer = ask_yes_no("You see a flashlight on the ground. Do you pick it up? ")
 
     if answer == "yes":
         inventory.append("flashlight")
 
-        print("Yout pick up the flashlight and try to turn it on...\n")
-        time.sleep(2)
+        print("You pick up the flashlight and try to turn it on...\n")
 
-        print("*Flashlight flickers*\n")
-        time.sleep(1)
+        for i in range(3):
+            time.sleep(i)
+            print("*Flashlight flickers*\n")
+            i = i / 2
 
-        print("*Flashlight flickers*\n")
-        time.sleep(0.5)
-
-        print("*Flashlight turns on*\n")
-        time.sleep(3)
-
-        print("You shine the flashlight around and a key starts shining next to the doormat.\n")
-        time.sleep(2)
-
-        print("You figure the key is the key to the house.")
-        time.sleep(4)
+        display_text("*Flashlight turns on*\n", 3)
+        display_text("You shine the flashlight around and a key starts shining next to the doormat.\n", 2)
+        display_text("You figure the key is the key to the house.", 4)
 
         answer = ask_yes_no("Do you pick up the key and open the door? ")
 
         if answer == "yes":
-            print("You pick up the key and open the door...\n")
-            time.sleep(2)
-
-            print("*Door creaks*\n")
-            time.sleep(3)
-
-            print("You enter the hallway...\n")
-            time.sleep(3)
-
-            print("You hear a noise from the kitchen.\n")
-            time.sleep(2)
+            display_text("You pick up the key and open the door...\n", 2)
+            display_text("*Door creaks*\n", 3)
+            display_text("You enter the hallway...\n", 3)
+            display_text("You hear a noise from the kitchen.\n", 2)
 
             answer = ask_yes_no("Do you head to the kitchen? ")
             time.sleep(3)
 
             if answer == "yes":
-                print("You walk to the kitchen and see a shadowy creature...\n")
-                time.sleep(2)
+                display_text("You walk to the kitchen and see a shadowy creature...\n", 2)
+                display_text("...but it somehow disappears into thin air\n", 2)
+                display_text("You hear a sound from the basement.", 3)
+                display_text("You start walking towards the basement door.", 3)
 
-                print("...but it somehow disappears into thin air\n")
-                time.sleep(2)
+                answer = ask_yes_no("Do you enter the basement? ")
+
+                if answer == "yes":
+                    display_text("You enter the basent...", 3)
 
