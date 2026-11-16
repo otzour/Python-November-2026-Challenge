@@ -1,7 +1,10 @@
 import json, sys
+from pathlib import Path
+
+json_file = Path(__file__).resolve().parent / "day12.json"
 
 try: 
-    with open("day12.json", "r", encoding="utf-8") as file:
+    with open(json_file, "r", encoding="utf-8") as file:
         expenses = json.load(file)
 
 except (FileNotFoundError, json.JSONDecodeError):
@@ -13,7 +16,7 @@ print("(Note: You must input price with decimal periods and without currency sym
 print("Options:\n1. View Expenses\n2. Add Expense\n3. Remove Expense\n4. Show total\n5. Exit\n")
 
 def save_expenses():
-    with open("day12.json", "w", encoding="utf-8") as file:
+    with open(json_file, "w", encoding="utf-8") as file:
         json.dump(expenses, file, indent=4)
 
 def list_expenses():

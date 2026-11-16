@@ -1,7 +1,10 @@
 import json
+from pathlib import Path
+
+json_file = Path(__file__).resolve().parent / "day11.json"
 
 try: 
-    with open("day11.json", "r", encoding="utf-8") as file:
+    with open(json_file, "r", encoding="utf-8") as file:
         tasks = json.load(file)
 
 except (FileNotFoundError, json.JSONDecodeError):
@@ -21,7 +24,7 @@ print("4. Exit")
 print()
 
 def save_tasks():
-    with open("day11.json", "w", encoding="utf-8") as file:
+    with open(json_file, "w", encoding="utf-8") as file:
         json.dump(tasks, file, indent=4)
 
 while True:
