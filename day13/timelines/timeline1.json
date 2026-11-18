@@ -1,0 +1,27 @@
+{
+    "name": "Timeline 1",
+    "events": [
+        {
+            "type": "text",
+            "content": "You walk towards the house...",
+            "sleep": 4
+        },
+        {
+            "type": "repeat",
+            "content": "*stomp*",
+            "times": 4,
+            "sleep": 1
+        },
+        {
+            "type": "text",
+            "content": "You reach the house.",
+            "sleep": 2
+        },
+        {
+            "type": "choice",
+            "content": "You see a flashlight on the ground. Do you pick it up?",
+            "yes": "pick_up_flashlight",
+            "no": "leave_flashlight"
+        }
+    ]
+}
