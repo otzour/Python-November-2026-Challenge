@@ -1,10 +1,13 @@
 {
     "name": "Timeline 1",
-    "events": [
+    "start": "approach_house",
+    "scenes": {
+      "approach_house": {
+        "events": [
         {
             "type": "text",
             "content": "You walk towards the house...",
-            "sleep": 4
+            "sleep": 2
         },
         {
             "type": "repeat",
@@ -15,13 +18,65 @@
         {
             "type": "text",
             "content": "You reach the house.",
-            "sleep": 2
-        },
-        {
-            "type": "choice",
-            "content": "You see a flashlight on the ground. Do you pick it up?",
-            "yes": "pick_up_flashlight",
-            "no": "leave_flashlight"
+            "sleep": 1
         }
-    ]
+      ],
+      "next": "flashlight_choice"
+      },
+      "flashlight_choice": {
+        "question": "You see a flashlight on the ground. Do you pick it up?",
+        "yes": "pick_up_flashlight",
+        "no": "leave_flashlight"
+      },
+      "pick_up_flashlight": {
+        "events": [
+            {
+                "type": "add_item",
+                "item": "flashlight"
+            },
+            {
+                "type": "text",
+                "content": "You pick up the flashlight and try to turn it on...",
+                "sleep": 2
+            },
+            {
+                "type": "flicker",
+                "content": "*Flashlight flickers*",
+                "times": 2,
+                "sleep": [0, 1]
+            },
+            {
+                "type": "text",
+                "content": "*Flashlight turns on*",
+                "sleep": 3
+            }
+        ],
+        "next": null
+      },
+      "leave_flashlight": {
+        "events": [
+            {
+                "type": "text",
+                "content": "You leave the flashlight behind.",
+                "sleep": 2
+            }
+        ],
+        "next": "find_key"
+      },
+      "find_key": {
+        "events": [
+            {
+                "type": "text",
+                "content": "You shine the flashlight around and a key starts shining next to the doormat.",
+                "sleep": 4
+            }
+        ],
+        "next": "door_choice"
+      },
+      "door_choice": {
+        "question": "Do you pick up the key and open the door?",
+        "yes": "open_door",
+        "no": "leave_door"
+      }
+    }
 }

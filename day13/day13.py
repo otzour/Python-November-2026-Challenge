@@ -4,17 +4,8 @@ from openai import OpenAI
 import time, sys, json
 from pathlib import Path
 
-timeline_path = Path(__file__).resolve().parent / "timelines" / "timeline1.json"
-
-with open(timeline_path, "r", encoding="utf-8") as file:
-    timeline = json.load(file)
-
 # Global variables
 load_dotenv()
-
-for event in timeline["events"]:
-    print(event["content"])
-"""
 
 client = OpenAI()
 yes_no_prompt="Classify the user's answer as a 'yes', 'no' or 'unclear'. Reply only with one of those answers."
@@ -43,11 +34,43 @@ def display_text(text, sleep):
     print(f"{text}\n")
     time.sleep(sleep)
 
+def play_timeline(timeline):
+    scenes = timeline["scenes"]
+    current_scene = timeline["start"]
+
+    while current_scene is not None:
+        scene = scenes[current_scene]
+
+        if "question" in scene:
+            answer = ask_yes_no(scene["question"] + " ")
+            current_scene = scene[answer]
+            continue
+
+        for event in scene.get("events", []):
+            if event["type"] == "text":
+                display_text(event["content"], event["sleep"])
+
+            elif event["type"] == "repeat":
+                for _ in range(event["times"]):
+                    display_text(event["content"], event["sleep"])
+
+            elif event["type"] == "flicker":
+                for delay in event["sleep"]:
+                    time.sleep(delay)
+                    print(event["content"])
+
+        current_scene = scene.get("next")
+
 print("Hello! Welcome to my project of Day 13: The Haunted House!\n")
 
 # Timelines
 
 def timeline_one():
+    with open("timelines/timeline1.json", "r", encoding="utf-8") as file:
+        timeline = json.load(file)
+
+    play_timeline(timeline)
+"""
     display_text("You walk towards the house...", 4)
 
     for _ in range(4):
@@ -114,18 +137,7 @@ def timeline_one():
                         display_text("Theres nothing to be done and you die. The Rake's house has claimed another victim.", 1)
                         display_text("The end (Of timeline 1.)", 2)
                         sys.exit()
-#def timeline_two():
-
-#def timeline_three():
-
-#def timeline_four():
-
-#def timeline_five():
-
-#def timeline_six():
-
-#def timeline_seven():
-
+"""
 # The game begins here
 display_text("It is a rainy night on the 13th of November in 2026...", 2)
 display_text("You are walking the street and see a haunted house.", 3)
@@ -134,5 +146,3 @@ answer = ask_yes_no("Do you go there? ")
 
 if answer == "yes":
     timeline_one()
-
-"""
