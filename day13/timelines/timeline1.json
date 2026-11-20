@@ -1,19 +1,40 @@
 {
     "name": "Timeline 1",
-    "start": "approach_house",
+    "start": "welcome",
     "scenes": {
+      "welcome": {
+        "events": [
+            {
+                "type": "text",
+                "content": "Hello! Welcome to my project of Day 13: The Haunted House!"
+            },
+            {
+                "type": "text",
+                "content": "It is a rainy night on the 13th of November in 2026..."
+            },
+            {
+                "type": "text",
+                "content": "You are walking the street and see a haunted house.",
+                "sleep": 3
+            }
+        ],
+        "next": "house_choice"
+      },
+      "house_choice": {
+        "question": "Do you walk to the house?",
+        "yes": "approach_house",
+        "no": "timeline2"
+      },
       "approach_house": {
         "events": [
         {
             "type": "text",
-            "content": "You walk towards the house...",
-            "sleep": 2
+            "content": "You walk towards the house..."
         },
         {
             "type": "repeat",
             "content": "*stomp*",
-            "times": 4,
-            "sleep": 1
+            "times": 4
         },
         {
             "type": "text",
@@ -36,8 +57,7 @@
             },
             {
                 "type": "text",
-                "content": "You pick up the flashlight and try to turn it on...",
-                "sleep": 2
+                "content": "You pick up the flashlight and try to turn it on..."
             },
             {
                 "type": "flicker",
@@ -57,8 +77,7 @@
         "events": [
             {
                 "type": "text",
-                "content": "You leave the flashlight behind.",
-                "sleep": 2
+                "content": "You leave the flashlight behind."
             }
         ],
         "next": "find_key"
@@ -77,6 +96,38 @@
         "question": "Do you pick up the key and open the door?",
         "yes": "open_door",
         "no": "leave_door"
+      },
+      "open_door": {
+        "events": [
+            {
+                "type": "add_item",
+                "item": "key"
+            },
+            {
+                "type": "text",
+                "content": "You pick up the key and unlock the door..."
+            },
+            {
+                "type": "text",
+                "content": "*Door creaks*",
+                "sleep": 1
+            },
+            {
+                "type": "text",
+                "content": "You step inside the house...",
+                "sleep": 1
+            }
+        ],
+        "next": null
+      },
+      "leave_door": {
+        "events": [
+            {
+                "type": "text",
+                "content": "You decide to not go inside and leave the porch."
+            }
+        ],
+        "next": null
       }
     }
 }

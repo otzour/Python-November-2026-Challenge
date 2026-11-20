@@ -1,0 +1,30 @@
+{
+    "name": "Timeline 2",
+    "start": "continue_walking",
+    "scenes": {
+        "continue_walking": {
+            "events": [
+                {
+                    "type": "text",
+                    "content": "You ignore the haunted house and continue walking."
+                },
+{
+                    "type": "text",
+                    "content": "You hear footsteps behind you..."
+                },
+                {
+                    "type": "text",
+                    "content": "You turn your head and standing a few meters away, you see Jason Vorhees." 
+                },
+                {
+                    "type": "text",
+                    "content": "You see he's slowly walking towards you so you feel scared start speed-walking ahead." 
+                },
+                {
+                    "type": "text",
+                    "content": "You notice a forest close by." 
+                },
+            ]
+        }
+    }
+}
