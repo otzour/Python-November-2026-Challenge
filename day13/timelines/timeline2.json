@@ -14,17 +14,70 @@
                 },
                 {
                     "type": "text",
-                    "content": "You turn your head and standing a few meters away, you see Jason Vorhees." 
+                    "content": "You turn your head and standing a few meters away, you see Jason Voorhees." 
                 },
                 {
                     "type": "text",
-                    "content": "You see he's slowly walking towards you so you feel scared start speed-walking ahead." 
+                    "content": "You see him slowly walking towards you. Feeling scared, you start speed-walking away." 
                 },
                 {
                     "type": "text",
                     "content": "You notice a forest close by." 
+                }
+            ],
+            "next": "forest_choice"
+        },
+        "forest_choice": {
+            "question": "Do you go to hide in the forest",
+            "yes": "go_to_forest",
+            "no": "walk_by_forest"
+        },
+        "go_to_forest": {
+            "events":[
+                {
+                    "type": "text",
+                    "content": "You go in the forest and hide in a bush."
                 },
-            ]
+                {
+                    "type": "text",
+                    "content": "To your shock, you come face to face with... Smile Dog..."
+                },
+                {
+                    "type": "text",
+                    "content": "Let's just say, your fate is sealed..."
+                },
+                {
+                    "type": "text",
+                    "content": "Game Over."
+                }
+                
+            ],
+            "next": null
+        },
+        "walk_by_forest": {
+            "events": [
+                {
+                    "type": "text",
+                    "content": "You walk by the forest"
+                },
+                {
+                    "type": "text",
+                    "content": "But you see that Jason is getting seriously close to you."
+                },
+                {
+                    "type": "text",
+                    "content": "You start running away from Jason."
+                },
+                {
+                    "type": "text",
+                    "content": "You continue escaping him for hours on end..."
+                },
+                {
+                    "type": "text",
+                    "content": "Eventually you get exhausted. Jason ends up reaching you and killing you."
+                }
+            ],
+            "next": null
         }
     }
 }

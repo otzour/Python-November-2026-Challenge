@@ -11,7 +11,7 @@ load_dotenv()
 client = OpenAI()
 yes_no_prompt="Classify the user's answer as a 'yes', 'no' or 'unclear'. Reply only with one of those answers."
 inventory = []
-default_sleep = 2
+default_sleep = 3
 
 # Functions
 def send_to_ai(message, prompt):
