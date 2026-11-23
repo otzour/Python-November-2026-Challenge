@@ -12,3 +12,6 @@ __pycache__/
 # JSON-files
 day11.json
 day12.json
+
+# Others
+lore.txt

@@ -41,8 +41,8 @@
             "content": "You reach the house.",
             "sleep": 1
         }
-      ],
-      "next": "flashlight_choice"
+        ],
+        "next": "flashlight_choice"
       },
       "flashlight_choice": {
         "question": "You see a flashlight on the ground. Do you pick it up?",
@@ -62,7 +62,6 @@
             {
                 "type": "flicker",
                 "content": "*Flashlight flickers*",
-                "times": 2,
                 "sleep": [0, 1]
             },
             {
@@ -71,7 +70,7 @@
                 "sleep": 3
             }
         ],
-        "next": null
+        "next": "find_key"
       },
       "leave_flashlight": {
         "events": [
@@ -80,7 +79,21 @@
                 "content": "You leave the flashlight behind."
             }
         ],
-        "next": "find_key"
+        "next": "break_in_choice"
+      },
+      "break_in_choice" : {
+        "question": "It seems there's no key to the house. Do you try to break the door?",
+        "yes": "break_door",
+        "no": "timeline2"
+      },
+      "break_door": {
+        "events": [
+            {
+                "type": "text",
+                "content": "You kick the door with a little force and the decayed door shatters into pieces."
+            }
+        ],
+        "next": "timeline3"
       },
       "find_key": {
         "events": [
@@ -118,7 +131,7 @@
                 "sleep": 1
             }
         ],
-        "next": null
+        "next": "hallway"
       },
       "leave_door": {
         "events": [
@@ -127,7 +140,25 @@
                 "content": "You decide to not go inside and leave the porch."
             }
         ],
-        "next": null
+        "next": "timeline4"
+      },
+      "hallway": {
+        "events": [
+            {
+                "type": "text",
+                "content": "You enter the hallway."
+            },
+            {
+                "type": "text",
+                "content": "You hear a noise coming from the kitchen."
+            }
+        ],
+        "next": "kitchen_choice"
+      },
+      "kitchen_choice": {
+        "question": "Do you head to the kitchen?",
+        "yes": "enter_kitchen",
+        "no": "timeline5"
       }
     }
 }
