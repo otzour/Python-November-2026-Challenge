@@ -14,11 +14,11 @@
                 },
                 {
                     "type": "text",
-                    "content": "You turn your head and standing a few meters away, you see Jason Vorhees." 
+                    "content": "You turn your head and standing a few meters away, you see Jason Voorhees." 
                 },
                 {
                     "type": "text",
-                    "content": "You see he's slowly walking towards you so you feel scared start speed-walking ahead." 
+                    "content": "You see him slowly walking towards you. Feeling scared, you start speed-walking away." 
                 }
             ],
             "next": "forest_choice"
