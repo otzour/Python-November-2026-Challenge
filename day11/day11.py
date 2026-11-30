@@ -27,19 +27,23 @@ def save_tasks():
     with open(json_file, "w", encoding="utf-8") as file:
         json.dump(tasks, file, indent=4)
 
+def check_tasks():
+    if not tasks:
+        print("No tasks.\n")
+        return 0
+    else:
+        for number, task in enumerate(tasks, start=1):
+            print(f"{number}. {task}")
+        print()
+
 while True:
     try:
         option = int(input("Enter option: "))
 
         if 1 <= option <= 4:
             if option == 1:
-                if not tasks:
-                    print("No tasks.")
-
-                for number, task in enumerate(tasks, start=1):
-                    print(f"{number}. {task}")
-                print()
-
+                check_tasks()
+                
             elif option == 2:                
                 task = input("Enter task to add: ")
                 tasks.append(task)
@@ -48,26 +52,17 @@ while True:
                 print("Task added!\n")
 
             elif option == 3:
-                if not tasks:
-                    print("No tasks.\n")
-                    continue
+                if not check_tasks() == 0:
+                    removed_task = int(input("Enter which task to remove: "))
+                    if 1 <= removed_task <= len(tasks):
+                        del tasks[removed_task - 1]
+                        save_tasks()
 
-                for number, task in enumerate(tasks, start=1):
-                    print(f"{number}. {task}")
-                print()
-
-                removed_task = int(input("Enter which task to remove: "))
-                if 1 <= removed_task <= len(tasks):
-                    del tasks[removed_task - 1]
-                    save_tasks()
-
-                    print("Task removed!\n")
-                else:
-                    print("Invalid task number.\n")
-
+                        print("Task removed!\n")
+                    else:
+                        print("Invalid task number.\n")
             else:
                 break
-
         else:
             print("Enter a number in between 1-4.\n")
 
