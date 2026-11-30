@@ -30,7 +30,7 @@ def save_tasks():
 def check_tasks():
     if not tasks:
         print("No tasks.\n")
-        return 0
+        return
     else:
         for number, task in enumerate(tasks, start=1):
             print(f"{number}. {task}")
@@ -52,7 +52,7 @@ while True:
                 print("Task added!\n")
 
             elif option == 3:
-                if not check_tasks() == 0:
+                if not check_tasks():
                     removed_task = int(input("Enter which task to remove: "))
                     if 1 <= removed_task <= len(tasks):
                         del tasks[removed_task - 1]
