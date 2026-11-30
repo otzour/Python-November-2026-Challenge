@@ -1,7 +1,11 @@
-from wordfreq import top_n_list
-import random, time
+from dotenv import load_dotenv
+from openai import OpenAI, APIError
+from Levenshtein import distance
 
-correct_chars = 0
+import time, sys
+
+load_dotenv()
+client = OpenAI()
 
 print("\nHello! Welcome to Day 24 challenge - A Typing Speed Test!")
 print("Choose a number corresponding to a difficulty:")
@@ -9,18 +13,18 @@ print("1. Short (5 words)")
 print("2. Medium (10 words)")
 print("3. Long (15 words)\n")
 
-def generate_sentence(sentence_difficulty):
-    sentence_length = sentence_difficulty * 5
-    words = top_n_list("en", 1000)
-    selected_words = random.choices(words, k=sentence_length)
-    sentence = " ".join(selected_words)
-    return sentence
+def generate_sentence(sentence_length):
+    sentence = client.responses.create(
+        model="gpt-6-luna",
+        input=f"Generate a random English sentence containing exactly {sentence_length} words. Return only the sentence."
+    )
+    return sentence.output_text.strip()
 
 while True:
     try:  
-        sentence_difficulty = int(input("Enter sentence length from the three choices: "))
+        sentence_length = int(input("Choose a difficulty. Then start typing once the sentence appears: ").strip().strip(".")) * 5
 
-        if sentence_difficulty not in (1, 2, 3):
+        if sentence_length not in (5, 10, 15):
             raise ValueError
         else:
             break
@@ -28,26 +32,32 @@ while True:
     except ValueError:
         print("\nInvalid difficulty. Enter 1, 2 or 3.\n")
 
-sentence = generate_sentence(sentence_difficulty)
+try:
+    sentence = generate_sentence(sentence_length)
+    
+except APIError:
+    print("An API error occurred. It may be a problem with your internet connection or your API key.\n")
+    sys.exit(1)
+
 print(f"\nSentence: {sentence}\n")
 
-input("Press Enter to start: ")
 start = time.perf_counter()
-
-user_sentence = input("\nType sentence: ")
+user_sentence = input("Type sentence: ")
 end = time.perf_counter()
 
 chars = len(user_sentence)
-char_count = max(len(sentence), len(user_sentence))
 write_time = end - start
 
 wpm = (chars / 5) / (write_time / 60)
 
-for a, b in zip(sentence, user_sentence):
-    if a == b:
-        correct_chars += 1
+original = "".join(char for char in sentence if char.isalnum()).lower()
+typed = "".join(char for char in user_sentence if char.isalnum()).lower()
 
-accuracy = (correct_chars / char_count) * 100
+char_count = max(len(original), len(typed))
+errors = distance(original, typed)
+
+correct_chars = char_count - errors
+accuracy = (correct_chars / char_count) * 100 if char_count else 100
 
 print(f"\nTime: {write_time:.2f} seconds")
 print(f"Typing speed: {wpm:.2f} WPM")
