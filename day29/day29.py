@@ -15,13 +15,15 @@ def save_notes():
 
 def check_notes():
     if not notes:
-        print("No notes.")
-        return
+        print("No notes.\n")
+        return False
     else:
         for number, note in enumerate(notes, start=1):
             print(f"{number}. {note}")
+        print()
+        return True
     
-print("Hello! Welcome to Day 29 challenge - A Note Taking App!\n")
+print("\nHello! Welcome to Day 29 challenge - A Note Taking App!\n")
 
 print("1. Add a note")
 print("2. View notes")
@@ -32,7 +34,8 @@ while True:
     try:
         choice = int(input("Enter action: ").strip().strip("."))
     except ValueError:
-        print("Enter a number (1-4)")
+        print("Enter a number (1-4)\n")
+        continue
 
     match choice:
         case 1:
@@ -40,22 +43,27 @@ while True:
             notes.append(note)
             save_notes()
 
-            print("Note added!")
+            print("Note added!\n")
         case 2:
             check_notes()
         case 3:
-            if not check_notes():
-                selected_note = int(input("Enter which note to delete: "))
+            if check_notes():
+                try:
+                    selected_note = int(input("Enter which note to delete: "))
+
+                except ValueError:
+                    print("Invalid note number!\n")
+
                 if 1 <= selected_note <= len(notes):
                     del notes[selected_note - 1]
                     save_notes()
 
-                    print("Note removed!")
+                    print("Note removed!\n")
                 else:
-                    print("Invalid note number!")
+                    print("Invalid note number!\n")
 
         case 4:
-            pass
+            break
 
         case _:
-            print("Enter a number (1-4)")
+            print("Enter a number (1-4).\n")
