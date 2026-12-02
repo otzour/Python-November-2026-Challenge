@@ -42,7 +42,6 @@ while True:
             note = input("Enter a note: ")
             notes.append(note)
             save_notes()
-
             print("Note added!\n")
         case 2:
             check_notes()
@@ -57,13 +56,10 @@ while True:
                 if 1 <= selected_note <= len(notes):
                     del notes[selected_note - 1]
                     save_notes()
-
                     print("Note removed!\n")
                 else:
                     print("Invalid note number!\n")
-
         case 4:
             break
-
         case _:
             print("Enter a number (1-4).\n")
