@@ -5,17 +5,14 @@
       "welcome": {
         "events": [
             {
-                "type": "text",
-                "content": "Hello! Welcome to my project of Day 13: The Haunted House!"
+                "content": "Hello! Welcome to my project of Day 13: The Haunted House of Unexpected! (Unclear answers will be interpreted as no).",
+                "sleep": 3.5
             },
             {
-                "type": "text",
-                "content": "It is a rainy night on the 13th of November in 2026..."
+                "content": "It is a rainy night on the (date)..."
             },
             {
-                "type": "text",
-                "content": "You are walking the street and see a haunted house.",
-                "sleep": 3
+                "content": "You are walking down the street and see a haunted house."
             }
         ],
         "next": "house_choice"
@@ -28,18 +25,17 @@
       "approach_house": {
         "events": [
         {
-            "type": "text",
             "content": "You walk towards the house..."
         },
         {
             "type": "repeat",
             "content": "*stomp*",
+            "sleep": 1,
             "times": 4
         },
         {
-            "type": "text",
             "content": "You reach the house.",
-            "sleep": 1
+            "sleep": 1.75
         }
         ],
         "next": "flashlight_choice"
@@ -56,18 +52,15 @@
                 "item": "flashlight"
             },
             {
-                "type": "text",
                 "content": "You pick up the flashlight and try to turn it on..."
             },
             {
                 "type": "flicker",
-                "content": "*Flashlight flickers*",
-                "sleep": [0, 1]
+                "sleep": [1, 0.75, 0.5],
+                "content": "*Flashlight flickers*"
             },
             {
-                "type": "text",
-                "content": "*Flashlight turns on*",
-                "sleep": 3
+                "content": "*Flashlight turns on*"
             }
         ],
         "next": "find_key"
@@ -75,7 +68,6 @@
       "leave_flashlight": {
         "events": [
             {
-                "type": "text",
                 "content": "You leave the flashlight behind."
             }
         ],
@@ -83,14 +75,13 @@
       },
       "break_in_choice" : {
         "question": "It seems there's no key to the house. Do you try to break the door?",
-        "yes": "break_door",
+        "yes": "try_break_door",
         "no": "timeline2"
       },
-      "break_door": {
+      "try_break_door": {
         "events": [
             {
-                "type": "text",
-                "content": "You kick the door with a little force and the decayed door shatters into pieces."
+                "content": "You try kicking the door a few times but it doesn't budge. You stop trying to break it and go to the right side of the property."
             }
         ],
         "next": "timeline3"
@@ -98,9 +89,7 @@
       "find_key": {
         "events": [
             {
-                "type": "text",
-                "content": "You shine the flashlight around and a key starts shining next to the doormat.",
-                "sleep": 4
+                "content": "You shine the flashlight around and a key starts shining next to the doormat."
             }
         ],
         "next": "door_choice"
@@ -117,18 +106,13 @@
                 "item": "key"
             },
             {
-                "type": "text",
                 "content": "You pick up the key and unlock the door..."
             },
             {
-                "type": "text",
-                "content": "*Door creaks*",
-                "sleep": 1
+                "content": "*Door creaks*"
             },
             {
-                "type": "text",
-                "content": "You step inside the house...",
-                "sleep": 1
+                "content": "You step inside the house..."
             }
         ],
         "next": "hallway"
@@ -136,20 +120,17 @@
       "leave_door": {
         "events": [
             {
-                "type": "text",
                 "content": "You decide to not go inside and leave the porch."
             }
         ],
-        "next": "timeline4"
+        "next": "timeline3"
       },
       "hallway": {
         "events": [
             {
-                "type": "text",
                 "content": "You enter the hallway."
             },
             {
-                "type": "text",
                 "content": "You hear a noise coming from the kitchen."
             }
         ],
@@ -158,7 +139,118 @@
       "kitchen_choice": {
         "question": "Do you head to the kitchen?",
         "yes": "enter_kitchen",
+        "no": "timeline4"
+      },
+      "enter_kitchen": {
+        "events": [
+            {
+                "content": "You walk to the kitchen and see a shadowy creature..."
+            },
+            {
+                "content": "... but it somehow disappears into thin air."
+            },
+            {
+                "content": "You are catching your breath..."
+            },
+            {
+                "content": "You hear a sound from the basement."
+            },
+            {
+                "content": "You walk to the basement door."
+            }
+        ],
+        "next": "basement_choice"
+      },
+      "basement_choice": {
+        "question": "Do you enter the basement?",
+        "yes": "enter_basement",
         "no": "timeline5"
+      },
+      "enter_basement": {
+        "events": [
+            {
+                "content": "You enter the basement..."
+            },
+            {
+                "content": "You are walking down the stairs, shining your flashlight around."
+            },
+            {
+                "content": "Then... Your flashlight hits eyes, glowing in the basement."
+            },
+            {
+                "content": "You freeze up."
+            },
+            {
+                "type": "repeat",
+                "content": "*Heart beats*",
+                "times": 5,
+                "sleep": 1
+            }
+        ],
+        "next": "go_down_choice"
+      },
+      "go_down_choice": {
+        "question": "Do you dare to go all the way down?",
+        "yes": "rake_encounter",
+        "no": "timeline6"
+      },
+      "rake_encounter": {
+        "events": [
+            {
+                "content": "You walk down to the basement..."
+            },
+            {
+                "content": "You reach the basement."
+            },
+            {
+                "content": "You hear something behind you."
+            },
+            {
+                "content": "You turn around and see something that can only be described as a hairless dog."
+            },
+            {
+                "content": "You realize it is..."
+            },
+            {
+                "content": "...The Rake."
+            },
+            {
+                "content": "The Rake attacks you!"
+            }
+        ],
+        "next": "rake_knife_check"
+      },
+      "rake_knife_check": {
+        "condition": {
+            "items": ["knife"],
+            "yes": "kill_rake",
+            "no": "rake_death"
+        }
+      },
+      "kill_rake": {
+        "events": [
+            {
+                "content": "Good thing you have a knife though."
+            },
+            {
+                "content": "You pull out your knife and kill The Rake."
+            }
+        ],
+        "next": "timeline4:leave_house"
+      },
+      "rake_death": {
+        "events": [
+            {
+                "content": "But you cannot defend yourself..."
+            },
+            {
+                "content": "The Rake's house has claimed another victim."
+            },
+            {
+                "content": "Game Over."
+            }
+        ],
+        "next": null
       }
     }
 }

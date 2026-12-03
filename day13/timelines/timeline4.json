@@ -1,0 +1,131 @@
+{
+    "name": "Timeline 4",
+    "start": "enter_attic",
+    "scenes": {
+        "enter_attic": {
+            "events": [
+                {
+                    "type": "add_item",
+                    "item": "visited_attic"
+                },
+                {
+                    "content": "You decide to go upstairs to the attic instead."
+                },
+                {
+                    "content": "You shine your flashlight around the attic and spot a knife on the floor."
+                }
+            ],
+            "next": "knife_choice"
+        },
+        "knife_choice": {
+            "question": "Do you pick up the knife?",
+            "yes": "pick_up_knife",
+            "no": "hear_noise"
+        },
+        "pick_up_knife": {
+            "events": [
+                {
+                    "type": "add_item",
+                    "item": "knife"
+                },
+                {
+                    "content": "You pick up the knife."
+                }
+            ],
+            "next": "hear_noise"
+        },
+        "hear_noise": {
+            "events": [
+                {
+                    "content": "You hear a noise coming from the other side of the attic..."
+                }
+            ],
+            "next": "investigate_choice"
+        },
+        "investigate_choice": {
+            "question": "Do you go investigate?",
+            "yes": "slenderman",
+            "no": "leave_attic"
+        },
+        "slenderman": {
+            "events": [
+                {
+                    "content": "You slowly walk towards the source of the noise."
+                },
+                {
+                    "content": "Your flashlight reveals a tall, faceless creature staring at you."
+                },
+                {
+                    "content": "You realize it is..."
+                },
+                {
+                    "content": "...Slenderman."
+                },
+                {
+                    "content": "You stand no chance against him."
+                },
+                {
+                    "content": "Game over."
+                }
+            ],
+            "next": null
+        },
+        "leave_attic": {
+            "events": [
+                {
+                    "content": "You decide to leave the attic and walk downstairs."
+                }
+            ],
+            "next": "destination_choice"
+        },
+        "destination_choice": {
+            "question": "Where do you want to go? Basement, living room or outside?",
+            "choices": {
+                "basement": "timeline1:enter_basement",
+                "living room": "timeline5:living_room",
+                "outside": "leave_house"
+            }   
+        },
+        "leave_house": {
+            "events": [
+                {
+                    "content": "You run out of the house and back onto the street."
+                },
+                {
+                    "content": "You hear footsteps behind you..."
+                },
+                {
+                    "content": "You turn around and see Jason Voorhees following you."
+                }
+            ],
+            "next": "outside_knife_check"
+        },
+        "outside_knife_check": {
+            "condition": {
+                "items": ["knife"],
+                "yes": "kill_jason",
+                "no": "timeline2:forest_choice"
+            }
+        },
+        "kill_jason": {
+            "events": [
+                {
+                    "content": "Jason walks towards you."
+                },
+                {
+                    "content": "You manage to kill Jason with the knife."
+                },
+                {
+                    "content": "You run all the way home."
+                },
+                {
+                    "content": "You finally reach your home safely."
+                },
+                {
+                    "content": "Congratulations! You survived the night."
+                }
+            ],
+            "next": null
+        }
+    }
+}

@@ -1,0 +1,99 @@
+{
+    "name": "Timeline 5",
+    "start": "attic_check",
+    "scenes": {
+        "attic_check": {
+            "condition": {
+                "items": ["visited_attic"],
+                "yes": "living_room",
+                "no": "attic_choice"
+            }
+        },
+        "attic_choice": {
+            "question": "Do you want to check the attic instead?",
+            "yes": "timeline4",
+            "no": "living_room"
+        },
+        "living_room": {
+            "events": [
+                {
+                    "content": "You decide to check the living room."
+                },
+                {
+                    "content": "You hear something moving in the living room..."
+                }
+            ],
+            "next": "flashlight_check"
+        },
+        "flashlight_check": {
+            "condition": {
+                "items": ["flashlight"],
+                "yes": "see_sahur",
+                "no": "darkness_death"
+            }
+        },
+        "darkness_death": {
+            "events": [
+                {
+                    "content": "It is too dark to see anything."
+                },
+                {
+                    "content": "Something attacks you from the darkness."
+                },
+                {
+                    "content": "You are killed by Tung Tung Tung Sahur."
+                },
+                {
+                    "content": "Game over."
+                }
+            ],
+            "next": null
+        },
+        "see_sahur": {
+            "events": [
+                {
+                    "content": "You shine your flashlight around the living room."
+                },
+                {
+                    "content": "Standing in front of you is..."
+                },
+                {
+                    "content": "...Tung Tung Tung Sahur."
+                }
+            ],
+            "next": "knife_check"
+        },
+        "knife_check": {
+            "condition": {
+                "items": ["knife"],
+                "yes": "kill_sahur",
+                "no": "sahur_death"
+            }
+        },
+        "kill_sahur": {
+            "events": [
+                {
+                    "content": "Tung Tung Tung Sahur attacks you."
+                },
+                {
+                    "content": "You defend yourself with the knife and manage to kill him."
+                }
+            ],
+            "next": "timeline4:leave_house"
+        },
+        "sahur_death": {
+            "events": [
+                {
+                    "content": "Tung Tung Tung Sahur attacks you."
+                },
+                {
+                    "content": "You have nothing to defend yourself with."
+                },
+                {
+                    "content": "Game over."
+                }
+            ],
+            "next": null
+        }
+    }
+}

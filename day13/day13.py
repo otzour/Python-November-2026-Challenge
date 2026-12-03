@@ -1,17 +1,49 @@
+# This line is only for printing an empty line above the first line
+print()
+
 # Imports
 
 from dotenv import load_dotenv
 from openai import OpenAI
-import time, sys, json
+
+from datetime import datetime
 from pathlib import Path
 
+import time, sys, json
+
+# Load API-key
 load_dotenv()
 
 # Global variables
+
+#OpenAI stuff
 client = OpenAI()
 yes_no_prompt="Classify the user's answer as a 'yes', 'no' or 'unclear'. Reply only with one of those answers."
+
+# Inventory
 inventory = []
-default_sleep = 3
+
+# Defaults
+default_sleep = 0
+default_type = "text"
+
+# Define correct writing of days in English
+
+def ordinal(day):
+    if 11 <= day <= 13:
+        return f"{day}th"
+
+    suffixes = {1: "st", 2: "nd", 3: "rd"}
+    return f"{day}{suffixes.get(day % 10, 'th')}"
+
+# Time variables
+now = datetime.now()
+
+day = now.day
+month = now.strftime("%B")
+year = now.year
+
+date = f"{ordinal(day)} of {month} in {year}"
 
 # Functions
 def send_to_ai(message, prompt):
@@ -24,15 +56,43 @@ def send_to_ai(message, prompt):
 
 def ask_yes_no(question):
     while True:
-        user_answer = input(question)
-        ai_answer = send_to_ai(user_answer, yes_no_prompt)
+        user_answer = input(question).strip()
 
-        if ai_answer in ("yes", "no"):
-            return ai_answer
+        if not user_answer:
+            return "no"
+        else:
+            ai_answer = send_to_ai(user_answer, yes_no_prompt)
+
+            if ai_answer in ("yes", "no"):
+                return ai_answer
 
         print("I did not understand that. Please try again.")
 
+def ask_choice(question, choices):
+    options = ", ".join(choices)
+
+    prompt = (
+        f"Classify the user's answer as one of these options: {options}. "
+        "If the answer is unclear, reply with 'unclear'. "
+        "Reply only with the selected option or 'unclear'."
+    )
+
+    while True:
+        user_answer = input(question).strip()
+
+        if not user_answer:
+            print("Please select an option.\n")
+            continue
+        else:
+            ai_answer = send_to_ai(user_answer, prompt)
+
+            if ai_answer in choices:
+                return ai_answer
+
+        print("I did not understand that. Please try again.\n")
+
 def display_text(text, sleep):
+    text = text.replace("(date)", date)
     print(f"{text}\n")
     time.sleep(sleep)
 
@@ -44,34 +104,52 @@ def play_timeline(timeline):
         scene = scenes[current_scene]
 
         if "question" in scene:
-            answer = ask_yes_no(scene["question"] + " ")
-            next_scene = scene[answer]
+
+            if "choices" in scene:
+                answer = ask_choice(scene["question"] + " ", scene["choices"])
+                next_scene = scene["choices"][answer]
+
+            else:
+                answer = ask_yes_no(scene["question"] + " ")
+                next_scene = scene[answer]
+
+        elif "condition" in scene:
+            condition = scene["condition"]
+
+            if all(item in inventory for item in condition["items"]):
+                next_scene = condition["yes"]
+            else:
+                next_scene = condition["no"]
 
         else:
             for event in scene.get("events", []):
-                if event["type"] == "text":
-                    display_text(event["content"], event.get("sleep", default_sleep))
+                event_type = event.get("type", "text")
 
-                elif event["type"] == "repeat":
+                if event_type == "repeat":
                     for _ in range(event["times"]):
                         display_text(event["content"], event.get("sleep", default_sleep))
 
-                elif event["type"] == "flicker":
+                elif event_type == "flicker":
                     for delay in event["sleep"]:
                         time.sleep(delay)
-                        print(event["content"])
+                        print(event["content"], "\n")
 
-                elif event["type"] == "add_item":
+                elif event_type == "add_item":
                     inventory.append(event["item"])
+
+                elif event_type == "text":
+                    display_text(event["content"], event.get("sleep", default_sleep))
 
             next_scene = scene.get("next")
 
         if next_scene and next_scene.startswith("timeline"):
-            number = int(next_scene.removeprefix("timeline"))
+            target, _, target_scene = next_scene.partition(":")
+
+            number = int(target.removeprefix("timeline"))
             timeline = load_timeline(number)
 
             scenes = timeline["scenes"]
-            current_scene = timeline["start"]
+            current_scene = target_scene or timeline["start"]
 
         else:
             current_scene = next_scene
@@ -82,6 +160,6 @@ def load_timeline(number):
     with open(path, "r", encoding="utf-8") as file:
         return json.load(file)
 
-# Start game
+# Runs the game
 if __name__ == "__main__":
     play_timeline(load_timeline(1))

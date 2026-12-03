@@ -5,19 +5,15 @@
         "continue_walking": {
             "events": [
                 {
-                    "type": "text",
                     "content": "You ignore the haunted house and continue walking."
                 },
                 {
-                    "type": "text",
                     "content": "You hear footsteps behind you..."
                 },
                 {
-                    "type": "text",
                     "content": "You turn your head and standing a few meters away, you see Jason Voorhees." 
                 },
                 {
-                    "type": "text",
                     "content": "You see him slowly walking towards you. Feeling scared, you start speed-walking away." 
                 }
             ],
@@ -31,19 +27,15 @@
         "hide_in_forest": {
             "events": [
                 {
-                    "type": "text",
                     "content": "You run to the forest and go hide in a bush" 
                 },
                 {
-                    "type": "text",
                     "content": "You are hiding in the bush." 
                 },
                 {
-                    "type": "text",
                     "content": "You look to your right and are faced with smile dog..." 
                 },
                 {
-                    "type": "text",
                     "content": "You don't make it out of the bush." 
                 }
             ],
@@ -52,47 +44,36 @@
         "walk_by_forest": {
             "events": [
                 {
-                    "type": "text",
                     "content": "You walk by the forest, but Jason is still following you." 
                 },
                 {
-                    "type": "text",
                     "content": "Then, like straight out of a movie, time itself stops."
                 },
                 {
-                    "type": "text",
                     "content": "You go into total shock and start running for your life."
                 },
                 {
-                    "type": "text",
                     "content": "You meet people frozen in time and try to wake them up... not a single one responds."
                 },
                 {
-                    "type": "text",
                     "content": "For several months, you keep trying to get away. Jason still finds his way to you." 
                 },
                 {
-                    "type": "text",
                     "content": "It feels like a zombie apocalypse, the only difference being that there's only one zombie." 
                 },
                 {
-                    "type": "text",
                     "content": "You break into stores to get something to eat but eventually, all the food spoils." 
                 },
                 {
-                    "type": "text",
                     "content": "After what feels like years, there's nothing to eat." 
                 },
                 {
-                    "type": "text",
                     "content": "Plants have taken over Earth..." 
                 },
                 {
-                    "type": "text",
                     "content": "In the end Jason finds and kills you." 
                 },
                 {
-                    "type": "text",
                     "content": "Game over, with the worst fate possible." 
                 }
             ],

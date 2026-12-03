@@ -1,4 +1,37 @@
 {
     "name": "Timeline 3",
-    "start": ""
+    "start": "leave_key",
+    "scenes": {
+        "leave_key": {
+            "events": [
+                {
+                    "content": "You decide to leave the porch."
+                },
+                {
+                    "content": "You walk around the right side of the house, looking around."
+                },
+                {
+                    "content": "You reach the backyard..."
+                },
+                {
+                    "content": "Suddenly, you hear someone singing behind you."
+                },
+                {
+                    "content": "You turn around and in a bush in the corner of the property..."
+                },
+                {
+                    "content": "...you see..."
+                },
+                {
+                    "content": "...Verity."
+                },
+                {
+                    "content": "Verity attacks you before you can react."
+                },
+                {
+                    "content": "Game over."
+                }
+            ]
+        }
+    }
 }

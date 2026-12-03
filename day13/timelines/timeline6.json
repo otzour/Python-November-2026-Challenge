@@ -1,0 +1,50 @@
+{
+    "name": "Timeline 6",
+    "start": "escape_basement",
+    "scenes": {
+        "escape_basement": {
+            "events": [
+                {
+                    "content": "You decide not to go any further."
+                },
+                {
+                    "content": "You quietly walk back up the stairs."
+                },
+                {
+                    "content": "You sneak out of the house..."
+                },
+                {
+                    "content": "You reach the street and hear footsteps behind you."
+                },
+                {
+                    "content": "You turn around and see Jason Voorhees."
+                }
+            ],
+            "next": "knife_check"
+        },
+        "knife_check": {
+            "condition": {
+                "items": ["knife"],
+                "yes": "timeline4:kill_jason",
+                "no": "jason_death"
+            }
+        },
+        "jason_death": {
+            "events": [
+                {
+                    "content": "Jason walks towards you."
+                },
+                {
+                    "content": "You try to run away, but it is too late."
+                },
+                {
+                    "content": "Jason kills you."
+                },
+                {
+                    "content": "Game over."
+                }
+            ],
+            "next": null
+        }
+    }
+}
