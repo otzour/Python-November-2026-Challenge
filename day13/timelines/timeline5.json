@@ -1,14 +1,7 @@
 {
     "name": "Timeline 5",
-    "start": "attic_check",
+    "start": "attic_choice",
     "scenes": {
-        "attic_check": {
-            "condition": {
-                "items": ["visited_attic"],
-                "yes": "living_room",
-                "no": "attic_choice"
-            }
-        },
         "attic_choice": {
             "question": "Do you want to check the attic instead?",
             "yes": "timeline4",

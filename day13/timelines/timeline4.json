@@ -5,10 +5,6 @@
         "enter_attic": {
             "events": [
                 {
-                    "type": "add_item",
-                    "item": "visited_attic"
-                },
-                {
                     "content": "You decide to go upstairs to the attic instead."
                 },
                 {

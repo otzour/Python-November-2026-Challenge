@@ -1,6 +1,3 @@
-# This line is only for printing an empty line above the first line
-print()
-
 # Imports
 
 from dotenv import load_dotenv
@@ -9,7 +6,7 @@ from openai import OpenAI
 from datetime import datetime
 from pathlib import Path
 
-import time, sys, json
+import time, json, math
 
 # Load API-key
 load_dotenv()
@@ -24,8 +21,8 @@ yes_no_prompt="Classify the user's answer as a 'yes', 'no' or 'unclear'. Reply o
 inventory = []
 
 # Defaults
-default_sleep = 0
-default_type = "text"
+reading_speed = 190
+manual_mode = False
 
 # Define correct writing of days in English
 
@@ -46,6 +43,7 @@ year = now.year
 date = f"{ordinal(day)} of {month} in {year}"
 
 # Functions
+
 def send_to_ai(message, prompt):
     response = client.responses.create(
         model="gpt-6-luna",
@@ -91,10 +89,36 @@ def ask_choice(question, choices):
 
         print("I did not understand that. Please try again.\n")
 
-def display_text(text, sleep):
+def calculate_sleep(text):
+    words = len(text.split())
+    return max(1, math.ceil(words / reading_speed * 60))
+
+def display_text(text, sleep=None, force_auto=False):
     text = text.replace("(date)", date)
     print(f"{text}\n")
-    time.sleep(sleep)
+
+    if manual_mode and not force_auto:
+        input("(Press Enter to continue.)\n")
+
+    else:
+        if sleep is None:
+            sleep = calculate_sleep(text)
+
+        time.sleep(sleep)
+
+def select_mode():
+    print("1. Automatic mode")
+    print("2. Manual mode\n")
+
+    while True:
+        choice = input("Select a progression mode: ").strip().strip(".")
+
+        if choice == "1":
+            return False
+        elif choice == "2":
+            return True
+
+        print("Invalid choice. Please try again.\n")
 
 def play_timeline(timeline):
     scenes = timeline["scenes"]
@@ -127,7 +151,11 @@ def play_timeline(timeline):
 
                 if event_type == "repeat":
                     for _ in range(event["times"]):
-                        display_text(event["content"], event.get("sleep", default_sleep))
+                        display_text(
+                            event["content"],
+                            event.get("sleep"),
+                            force_auto=True
+                        )
 
                 elif event_type == "flicker":
                     for delay in event["sleep"]:
@@ -138,7 +166,7 @@ def play_timeline(timeline):
                     inventory.append(event["item"])
 
                 elif event_type == "text":
-                    display_text(event["content"], event.get("sleep", default_sleep))
+                    display_text(event["content"], event.get("sleep"))
 
             next_scene = scene.get("next")
 
@@ -162,4 +190,6 @@ def load_timeline(number):
 
 # Runs the game
 if __name__ == "__main__":
+    print("\nHello! Welcome to my project of Day 13: The Haunted House of Unexpected! (Pressing Enter in a yes/no question without an answer will be interpreted as no).")
+    manual_mode = select_mode()
     play_timeline(load_timeline(1))
