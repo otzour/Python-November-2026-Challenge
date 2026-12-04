@@ -1,14 +1,14 @@
 print("Hello! Welcome to my project of Day 8: A unit converter!")
 print()
 
-print("You can convert:")
-print("1. Kilometers <--> Miles")
-print("2. Celsius <--> Fahrenheit")
-print("3. Kilograms <--> Pounds")
+print("You can convert in between:")
+print("1. Kilometers and Miles")
+print("2. Celsius and Fahrenheit")
+print("3. Kilograms and Pounds")
 print()
 
 while True:
-    choice = (input("Enter units: "))
+    choice = input("Select unit pair: ")
 
     try:
         choice = int(choice)
@@ -26,11 +26,13 @@ while True:
     elif choice == 3:
         print("1. Kilograms | 2. Pounds")
         break
+    else:
+        print("Acceptable values: 1 / 2 / 3.")
         
 print()
 
 while True:
-    choice2 = (input("Enter which one to convert: "))
+    choice2 = input("Enter source unit: ")
 
     try:
         choice2 = int(choice2)

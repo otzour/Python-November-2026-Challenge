@@ -1,6 +1,9 @@
 print("Hello! Welcome to Day 19 challenge, which is a palindrome detector!")
 
-user_input = input("Enter a word or a phrase to be checked: ")
+user_input = ""
+
+while not any(char.isalnum() for char in user_input):
+    user_input = input("\nEnter a word or a phrase to be checked: ").strip()
 
 word = "".join(char for char in user_input if char.isalnum()).lower()
 

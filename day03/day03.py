@@ -10,16 +10,18 @@ print("You can end the game by typing 'end'.")
 print()
 
 while True:
-    player_choice = input("Choose one from above: ").lower()
+    player_choice = input("Choose one from above: ").strip().lower()
     print()
 
     if player_choice == "end":
+        print("Bye!")
         sys.exit()
 
     while player_choice not in choices:
-        player_choice = input("Choose rock, paper or scissors: ").lower()
+        player_choice = input("Choose rock, paper or scissors: ").strip().lower()
 
         if player_choice == "end":
+            print("Bye!")
             sys.exit()
 
         print()

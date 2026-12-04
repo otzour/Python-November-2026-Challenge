@@ -15,11 +15,13 @@ while True:
     if unit not in ("C", "F"):
         print("Enter 'C' or 'F'.\n")
         continue
-    try:
-        temperature = float(input("\nEnter temperature: "))
-        break
-    except ValueError:
-        print("Enter temperature as a number.")
+    while True:
+        try:
+            temperature = float(input("\nEnter temperature: "))
+            break
+        except ValueError:
+            print("Enter temperature as a number.")
+    break
 
 if unit == "C":
     result = convert_to_celsius(temperature)

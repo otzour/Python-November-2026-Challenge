@@ -9,8 +9,26 @@ print()
 print("It's useful for e.g. calculating the size of a single-cylinder engine.")
 print()
 
-bore = float(input("Enter cylinder bore (mm): "))
-stroke = float(input("Enter cylinder stroke (mm): "))
+while True:
+    try:
+        bore = float(input("Enter cylinder bore (mm): "))
+        if math.isfinite(bore) and bore > 0:
+            break
+        else:
+            print("Enter a positive finite number.")
+    except ValueError:
+        print("Enter bore as a positive number.")
+print()
+
+while True:
+    try:
+        stroke = float(input("Enter cylinder stroke (mm): "))
+        if math.isfinite(stroke) and stroke > 0:
+            break
+        else:
+            print("Enter a positive finite number.")
+    except ValueError:
+        print("Enter stroke as a positive number.")
 print()
 
 radius = bore / 2

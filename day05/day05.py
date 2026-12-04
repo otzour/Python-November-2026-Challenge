@@ -18,9 +18,8 @@ time.sleep(wait_time)
 start_time = time.perf_counter()
 
 input("GO! Press Enter!")
-print()
-
 end_time = time.perf_counter()
+print()
 
 reaction_time = (end_time - start_time) * 1000
 reaction_time = round(reaction_time, 2)

@@ -35,7 +35,7 @@ if choice == 1:
     elif choice == 2:
         print("You go to sleep on the bed.")
         print("The bed looked fine on the outside but was actually a trap.")
-        print("You end up falling through the bed and fall down about 200 meters ... to your death.\n")
+        print("You end up falling through the bed and fall down about 200 meters ... to your death.")
 
 elif choice == 2:
     print("You continue walking and walk for about 50 meters until you spot a path.")

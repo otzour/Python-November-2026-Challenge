@@ -7,6 +7,9 @@ try:
     with open(json_file, "r", encoding="utf-8") as file:
         tasks = json.load(file)
 
+    if not isinstance(tasks, list):
+        tasks = []
+        
 except (FileNotFoundError, json.JSONDecodeError):
     tasks = []
 
@@ -30,11 +33,12 @@ def save_tasks():
 def check_tasks():
     if not tasks:
         print("No tasks.\n")
-        return
+        return False
     else:
         for number, task in enumerate(tasks, start=1):
             print(f"{number}. {task}")
         print()
+        return True
 
 while True:
     try:
@@ -45,14 +49,17 @@ while True:
                 check_tasks()
                 
             elif option == 2:                
-                task = input("Enter task to add: ")
+                task = input("Enter task to add: ").strip()
+                if not task:
+                    print("Task cannot be empty.\n")
+                    continue
+
                 tasks.append(task)
                 save_tasks()
-
                 print("Task added!\n")
 
             elif option == 3:
-                if not check_tasks():
+                if check_tasks():
                     removed_task = int(input("Enter which task to remove: "))
                     if 1 <= removed_task <= len(tasks):
                         del tasks[removed_task - 1]

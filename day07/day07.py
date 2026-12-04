@@ -35,11 +35,12 @@ while True:
         print(f"\rElapsed time: {time.perf_counter() - start_time:.3f} s", end="", flush = True)
         time.sleep(0.01)
 
+    stop_thread.join()
     elapsed_time = stop_time - start_time
 
     print(f"\033[1A\r\033[2KElapsed time: {elapsed_time:.3f} s")
 
-    question = input()
+    question = input("Press Enter to restart or type 'close' to exit: ")
 
     if question.strip().lower() == "close":
         sys.exit()

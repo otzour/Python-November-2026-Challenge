@@ -9,7 +9,7 @@ print("You can finish adding the participants by leaving the question empty.\n")
 
 
 while True:
-    participant = input("Add a participant: ").strip().capitalize()
+    participant = input("Add a participant: ").strip()
     print()
     if participant:
         participants.append(participant)

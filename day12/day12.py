@@ -1,4 +1,4 @@
-import json, sys
+import json, sys, math
 from pathlib import Path
 
 json_file = Path(__file__).resolve().parent / "day12.json"
@@ -6,6 +6,9 @@ json_file = Path(__file__).resolve().parent / "day12.json"
 try: 
     with open(json_file, "r", encoding="utf-8") as file:
         expenses = json.load(file)
+        
+    if not isinstance(expenses, list):
+        expenses = []
 
 except (FileNotFoundError, json.JSONDecodeError):
     expenses = []
@@ -23,7 +26,7 @@ def list_expenses():
     if not expenses:
         print("No expenses.")
     for number, expense in enumerate(expenses, start=1):
-        print(f"{number}. {expense["name"]} - {expense["price"]:.2f} €")
+        print(f"{number}. {expense['name']} - {expense['price']:.2f} €")
     print()
 
 while True:
@@ -34,11 +37,17 @@ while True:
             case 1:
                 list_expenses()
             case 2:
-                name = input("Enter expense name: ") 
+                name = input("Enter expense name: ").strip()
+
+                if not name:
+                    print("Name cannot be empty.\n")
+                    continue
+
                 price = float(input("Enter expense price: "))
 
-                if price < 0:
-                    raise ValueError
+                if price < 0 or not math.isfinite(price):
+                    print("Enter a valid non-negative price.\n")
+                    continue
 
                 expenses.append({
                     "name": name,

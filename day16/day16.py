@@ -11,15 +11,16 @@ while True:
 
     time.sleep(3)
 
-    os.system("cls")
+    os.system("cls" if os.name == "nt" else "clear")
 
     print("Time's up!")
-    try:
-        guess = int(input("Guess what the number was: "))
+    while True:
+        try:
+            guess = int(input("Guess what the number was: "))
+            break
 
-    except ValueError:
-        print("Enter an integer.\n")
-        continue
+        except ValueError:
+            print("Enter an integer.\n")
 
     if guess == number:
         print("Your answer was correct!")

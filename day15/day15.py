@@ -5,7 +5,7 @@ print("Hello! Welcome to Day 15 challenge - A Date Calculator!\n")
 
 while True:
     try: 
-        users_date = (input("Enter date to calculate: "))
+        users_date = (input("Enter date to calculate: ")).strip()
         input_date = datetime.strptime(users_date, "%d.%m.%Y").date()
         break
 

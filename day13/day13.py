@@ -1,21 +1,25 @@
 # Imports
 
 from dotenv import load_dotenv
-from openai import OpenAI
+from openai import OpenAI, OpenAIError, AuthenticationError, APIConnectionError
 
 from datetime import datetime
 from pathlib import Path
 
-import time, json, math
+import time, json, math, sys
 
 # Load API-key
 load_dotenv()
 
 # Global variables
+yes_no_prompt="Classify the user's answer as a 'yes', 'no' or 'unclear'. Reply only with one of those answers."
 
 #OpenAI stuff
-client = OpenAI()
-yes_no_prompt="Classify the user's answer as a 'yes', 'no' or 'unclear'. Reply only with one of those answers."
+try:
+    client = OpenAI()
+except OpenAIError:
+    print("An unexpected OpenAI error occurred.")
+    sys.exit(1)
 
 # Inventory
 inventory = []
@@ -45,12 +49,23 @@ date = f"{ordinal(day)} of {month} in {year}"
 # Functions
 
 def send_to_ai(message, prompt):
-    response = client.responses.create(
-        model="gpt-6-luna",
-        instructions=prompt,
-        input=message
-    )
-    return response.output_text.strip().lower()
+    try:
+        response = client.responses.create(
+            model="gpt-6-luna",
+            instructions=prompt,
+            input=message
+        )
+        return response.output_text.strip().lower()
+    
+    except AuthenticationError:
+            print("Invalid API key. Check your API key.")
+            sys.exit(1)
+    except APIConnectionError:
+            print("Could not connect to OpenAI. Check your internet connection.")
+            sys.exit(1)
+    except OpenAIError:
+            print("An unexpected OpenAI error occurred.")
+            sys.exit(1)
 
 def ask_yes_no(question):
     while True:
@@ -168,6 +183,10 @@ def play_timeline(timeline):
                 elif event_type == "text":
                     display_text(event["content"], event.get("sleep"))
 
+                else:
+                    print(f"Unknown event type: {event_type}")
+                    sys.exit(1)
+
             next_scene = scene.get("next")
 
         if next_scene and next_scene.startswith("timeline"):
@@ -185,8 +204,17 @@ def play_timeline(timeline):
 def load_timeline(number):
     path = Path(__file__).resolve().parent / "timelines" / f"timeline{number}.json"
 
-    with open(path, "r", encoding="utf-8") as file:
-        return json.load(file)
+    try:
+        with open(path, "r", encoding="utf-8") as file:
+            return json.load(file)
+
+    except FileNotFoundError:
+        print(f"Timeline {number} could not be found.")
+        sys.exit(1)
+
+    except json.JSONDecodeError:
+        print(f"Timeline {number} contains invalid JSON.")
+        sys.exit(1)
 
 # Runs the game
 if __name__ == "__main__":

@@ -10,4 +10,4 @@ sentence = input()
 words = sentence.split()
 word_count = len(words)
 
-print(f"Word amount: {word_count} words.")
+print(f"Word count: {word_count}.")

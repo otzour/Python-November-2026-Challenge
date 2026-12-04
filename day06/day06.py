@@ -14,7 +14,7 @@ while True:
     print()
     print(f"You rolled {dice_roll}!")
 
-    question = input("Roll again? ('no' for stopping)? ").lower()
+    question = input("Roll again? (Type 'no' to stop)? ").strip().lower()
     print()
 
     if question == "no":
