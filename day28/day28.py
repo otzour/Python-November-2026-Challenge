@@ -1,15 +1,21 @@
-from openai import OpenAI, APIError
+from openai import OpenAI, OpenAIError, AuthenticationError, APIConnectionError 
 from dotenv import load_dotenv
+import sys
 
 load_dotenv()
-client = OpenAI()
+
+try:
+    client = OpenAI()
+except OpenAIError:
+    print("Could not initialize OpenAI client. Check your API key.")
+    sys.exit(1)
 
 def generate_story():
     response = client.responses.create(
         model="gpt-6-luna",
         input="Generate a random funny story which is 3 - 5 sentences long."
     )
-    return response.output_text
+    return response.output_text.strip()
 
 print("\nHello! Welcome to Day 28 challenge! - An AI Story Generator!\n")
 
@@ -19,5 +25,15 @@ while True:
     else:
         try:
             print(f"\n{generate_story()}\n")
-        except APIError as e:
-            print("\nAn API error occurred. It may be a problem with your internet connection or your API key.\n")
+
+        except AuthenticationError:
+            print("Invalid API key.")
+            sys.exit(1)
+
+        except APIConnectionError:
+            print("Could not connect to OpenAI. Check your internet connection.")
+            sys.exit(1)
+
+        except OpenAIError:
+            print("An unexpected OpenAI error occurred.")
+            sys.exit(1)

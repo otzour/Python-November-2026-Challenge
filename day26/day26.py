@@ -1,4 +1,5 @@
 from pathlib import Path
+import sys
 
 folder_exist = False
 
@@ -9,7 +10,7 @@ print("This is a File Extension Counter!")
 print("Leave the path empty to count files in the current directory.\n")
 
 while not folder_exist:
-    folder = Path(input("Enter folder path: "))
+    folder = Path(input("Enter folder path: ").strip())
     print()
 
     if folder.is_dir():
@@ -17,16 +18,21 @@ while not folder_exist:
     else:
         print(f"Directory '{folder}' does not exist.")
 
-for item in folder.iterdir():
-    if not item.is_file():
-        continue
+try:
+    for item in folder.iterdir():
+        if not item.is_file():
+            continue
 
-    extension = item.suffix.lower()
+        extension = item.suffix.lower()
 
-    if not extension:
-        extension = "No extension"
+        if not extension:
+            extension = "No extension"
 
-    extensions[extension] = extensions.get(extension, 0) + 1
+        extensions[extension] = extensions.get(extension, 0) + 1
+
+except OSError:
+    print("Could not read the directory.")
+    sys.exit(1)
 
 for extension, count in extensions.items():
     print(f"{extension.replace('.', '').upper()}: {count}")

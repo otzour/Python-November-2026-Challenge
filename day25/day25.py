@@ -3,7 +3,7 @@ print("\nHello! Welcome to Day 25 challenge, A prime number checker!")
 
 while True:
     while True:
-        question = input("\nEnter a whole number or 'exit' to exit: ")
+        question = input("\nEnter a whole number or 'exit' to exit: ").strip().lower()
 
         if question == "exit":
             sys.exit()

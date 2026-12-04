@@ -11,7 +11,7 @@ answers = {
             "Hey! How are you doing?",
             "What's good man? Nice to see you!"
         ],
-        "doing": [
+        "how are you doing": [
             "I am doing great! Thanks for asking!",
             "Nothing much. How about you?",
             "Great? You?",
@@ -23,14 +23,14 @@ answers = {
             "Correct. We share the same keyboard.",
             "Yes, I am his neighbor."
         ],
-        "who": [
+        "who are you": [
             "I am Sam Ctrlman. A simple chatbot without AI, and the neighbor of Sam Altman.",
             "I am a chatbot without AI.",
             "The neighbor of Sam Altman.",
             "A neighbor of Sam Altman, living just two keys apart."
         ],
         "are you ai": [
-            "I don't. My responses are hard coded, randomly chosen.",
+            "No, I'm not. My responses are hard-coded and randomly chosen.",
             "I have Anti-Intelligence :D. I mean that there is no neural network predicting responses behind me.",
             "I am just based on hard coded randomly chosen responses.",
             "No. No Large Language Models in action while you use me."

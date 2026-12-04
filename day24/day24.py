@@ -1,11 +1,16 @@
 from dotenv import load_dotenv
-from openai import OpenAI, APIError
+from openai import OpenAI, OpenAIError, AuthenticationError, APIConnectionError
 from Levenshtein import distance
 
 import time, sys
 
 load_dotenv()
-client = OpenAI()
+
+try:
+    client = OpenAI()
+except OpenAIError:
+    print("Could not initialize OpenAI client. Check your API key.")
+    sys.exit(1)
 
 print("\nHello! Welcome to Day 24 challenge - A Typing Speed Test!")
 print("Choose a number corresponding to a difficulty:")
@@ -35,8 +40,16 @@ while True:
 try:
     sentence = generate_sentence(sentence_length)
     
-except APIError:
-    print("An API error occurred. It may be a problem with your internet connection or your API key.\n")
+except AuthenticationError:
+    print("Invalid API key.")
+    sys.exit(1)
+
+except APIConnectionError:
+    print("Could not connect to OpenAI. Check your internet connection.")
+    sys.exit(1)
+
+except OpenAIError:
+    print("An unexpected OpenAI error occurred.")
     sys.exit(1)
 
 print(f"\nSentence: {sentence}\n")

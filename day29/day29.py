@@ -6,6 +6,10 @@ json_file = Path(__file__).resolve().parent / "day29.json"
 try:
     with open(json_file, "r", encoding="utf-8") as file:
         notes = json.load(file)
+
+    if not isinstance(notes, list):
+        notes = []
+
 except (FileNotFoundError, json.JSONDecodeError):
     notes = [] 
 
@@ -39,7 +43,12 @@ while True:
 
     match choice:
         case 1:
-            note = input("Enter a note: ")
+            note = input("Enter a note: ").strip()
+
+            if not note:
+                print("Note cannot be empty.\n")
+                continue
+
             notes.append(note)
             save_notes()
             print("Note added!\n")
@@ -52,6 +61,7 @@ while True:
 
                 except ValueError:
                     print("Invalid note number!\n")
+                    continue
 
                 if 1 <= selected_note <= len(notes):
                     del notes[selected_note - 1]

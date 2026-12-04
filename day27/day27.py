@@ -5,7 +5,7 @@ print("\nHello! Welcome to Day 27 challenge! - A PIN-Code Simulator!\n")
 while True:
     pin_code = input("Set PIN-Code: ")
 
-    if len(pin_code) == 4 and pin_code.isdigit():
+    if len(pin_code) == 4 and pin_code.isascii() and pin_code.isdigit():
         break
     else:
         print("Invalid PIN-Code. PIN-Code must be exactly 4 digits long.\n")
