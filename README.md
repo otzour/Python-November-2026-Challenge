@@ -111,3 +111,14 @@ This step is only required for projects that use the OpenAI API.
 | 28 | AI Random Story Generator | Let AI generate a random story for you. | openai, python-dotenv |
 | 29 | Note Taking App | Add, view and remove notes in an app. | None |
 | 30 | Mini Project Launcher | Quickly launch Day 5 Bonus, Day 8 or Day 28. | Indirectly through Day 28 |
+
+## Project Highlight - Day 13 / The Haunted House of Unexpected
+- The Day 13 challenge stands out from the rest of the challenges
+- It's by far the biggest project out of all 32 projects
+- It has 6 timelines, 49 scenes and a JSON-based game engine
+- Features of the game:
+  - It interprets the player's answers with AI, so answers like 'Absolutely' or 'Definitely not' can be accepted
+  - It has an inventory system
+  - The game can progress manually by pressing Enter after reading the text, or automatically progress by itself after preset delays
+- The structure of the timelines and the  references between them were validated with `validate.py` which is I built with the help of AI
+- Developing the project got out of hand when adding new scenes. At one point I had made so many timelines and scenes that i decided to move them into their own JSON files. Then I added many more features, like the ability to switch between timelines and going to a specific scene in a timeline, which required me to make the game engine bigger.
