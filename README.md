@@ -50,7 +50,14 @@ I initially decided to only use Python's standard library. Later, I also decided
 
          source .venv/bin/activate
 
-4. Install the dependencies
+    **Note for Windows users:** If PowerShell blocks the activation script, run the following command and try activating the virtual       environment again:
+
+        Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+
+    This only changes the execution policy for the current PowerShell session.
+   
+
+5. Install the dependencies
 
        python -m pip install -r requirements.txt
 
