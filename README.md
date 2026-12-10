@@ -202,3 +202,6 @@ For this project, I used ChatGPT to:
 - design the documentation and check my English
 
 My main goal for this challenge was to learn to code and understand code better.
+
+## License
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
